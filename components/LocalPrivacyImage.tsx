@@ -128,12 +128,14 @@ export function LocalPrivacyImg({
 export function LocalPrivacyBadge() {
   const isLocalHost = useLocalPrivacyMode();
 
-  if (!isLocalHost) return null;
-
   return (
-    <div className="pointer-events-none fixed right-4 top-4 z-[100] hidden items-center gap-2 rounded-full border border-[#D8DDD8]/80 bg-[#FAFBF7]/82 px-3 py-2 text-xs font-semibold text-[#5A6670]/62 shadow-[0_10px_26px_rgba(90,102,112,0.08)] backdrop-blur md:flex">
-      <Camera className="h-3.5 w-3.5 text-[#A8C8DC]" />
-      本地隐私展示
+    <div suppressHydrationWarning className="pointer-events-none fixed right-4 top-4 z-[100] hidden items-center gap-2 rounded-full border border-[#D8DDD8]/80 bg-[#FAFBF7]/82 px-3 py-2 text-xs font-semibold text-[#5A6670]/62 shadow-[0_10px_26px_rgba(90,102,112,0.08)] backdrop-blur md:flex">
+      {isLocalHost && (
+        <>
+          <Camera className="h-3.5 w-3.5 text-[#A8C8DC]" />
+          本地隐私展示
+        </>
+      )}
     </div>
   );
 }

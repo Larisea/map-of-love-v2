@@ -56,8 +56,10 @@ function PhotoImage({ photo }: Readonly<{ photo: RandomPhoto }>) {
 export default function RandomPhotoCard() {
   const [photo, setPhoto] = useState<RandomPhoto | null>(null);
   const [photos, setPhotos] = useState<RandomPhoto[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
+    setIsHydrated(true);
     let cancelled = false;
 
     const applyMemories = (localMemories: LocalMemoryStore) => {
@@ -142,40 +144,48 @@ export default function RandomPhotoCard() {
           </button>
         </div>
 
-        {photo ? (
-          <Link
-            className="group block"
-            href={href}
-            aria-label={`查看${photo.city} ${photo.date} 的随机照片`}
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-[#D8DDD8]/80 bg-[#D6E8F0]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
-              <PhotoImage photo={photo} />
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#344451]/42 to-transparent opacity-80 transition group-hover:opacity-55" />
-            </div>
-            <div className="mt-3 flex items-start gap-2.5">
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[6px] border border-[#D6E8F0] bg-[#D6E8F0]/48 text-[#A8C8DC]">
-                <MapPin className="h-3.5 w-3.5" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[13px] font-semibold leading-5 text-[#5A6670]">
-                  {photo.city}
-                  <span className="ml-1.5 text-xs font-normal text-[#5A6670]/48">{photo.date}</span>
-                </p>
-                <p className="mt-0.5 line-clamp-1 text-xs leading-5 text-[#5A6670]/58">{photo.text}</p>
+        <div suppressHydrationWarning>
+          {isHydrated ? (
+            photo ? (
+              <Link
+                className="group block"
+                href={href}
+                aria-label={`查看${photo.city} ${photo.date} 的随机照片`}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-[#D8DDD8]/80 bg-[#D6E8F0]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+                  <PhotoImage photo={photo} />
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#344451]/42 to-transparent opacity-80 transition group-hover:opacity-55" />
+                </div>
+                <div className="mt-3 flex items-start gap-2.5">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[6px] border border-[#D6E8F0] bg-[#D6E8F0]/48 text-[#A8C8DC]">
+                    <MapPin className="h-3.5 w-3.5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-semibold leading-5 text-[#5A6670]">
+                      {photo.city}
+                      <span className="ml-1.5 text-xs font-normal text-[#5A6670]/48">{photo.date}</span>
+                    </p>
+                    <p className="mt-0.5 line-clamp-1 text-xs leading-5 text-[#5A6670]/58">{photo.text}</p>
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <div className="rounded-[6px] border border-dashed border-[#D8DDD8]/90 bg-[#FAFBF7]/72 p-3">
+                <div className="grid aspect-[4/3] place-items-center rounded-[5px] bg-[#D6E8F0]/34 text-center">
+                  <div>
+                    <Camera className="mx-auto h-7 w-7 text-[#E8B8C2]" />
+                    <p className="mt-2 text-sm font-semibold text-[#5A6670]">相框在等照片</p>
+                    <p className="mt-1 text-xs leading-5 text-[#5A6670]/52">点一座城市写回忆后，这里会随机展示。</p>
+                  </div>
+                </div>
               </div>
+            )
+          ) : (
+            <div className="rounded-[6px] border border-dashed border-[#D8DDD8]/90 bg-[#FAFBF7]/72 p-3">
+              <div className="grid aspect-[4/3] place-items-center rounded-[5px] bg-[#D6E8F0]/34" />
             </div>
-          </Link>
-        ) : (
-          <div className="rounded-[6px] border border-dashed border-[#D8DDD8]/90 bg-[#FAFBF7]/72 p-3">
-            <div className="grid aspect-[4/3] place-items-center rounded-[5px] bg-[#D6E8F0]/34 text-center">
-              <div>
-                <Camera className="mx-auto h-7 w-7 text-[#E8B8C2]" />
-                <p className="mt-2 text-sm font-semibold text-[#5A6670]">相框在等照片</p>
-                <p className="mt-1 text-xs leading-5 text-[#5A6670]/52">点一座城市写回忆后，这里会随机展示。</p>
-              </div>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </aside>
   );

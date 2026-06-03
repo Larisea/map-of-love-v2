@@ -58,8 +58,10 @@ function MemoryThumb({ memory }: Readonly<{ memory: Memory }>) {
 
 export default function RecentMemories() {
   const [randomMemories, setRandomMemories] = useState<Memory[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
+    setIsHydrated(true);
     let cancelled = false;
     const handleMemoryUpdate = (event: Event) => {
       const detail = (event as CustomEvent<LocalMemoryStore>).detail;
@@ -112,36 +114,40 @@ export default function RecentMemories() {
         </div>
         <Heart className="h-4 w-4 fill-[#F5DCE0] text-[#E8B8C2]" />
       </div>
-      <div className="mt-3 space-y-2">
-        {memoryItems.length > 0 ? (
-          memoryItems.map(({ memory, city }) => (
-            <Link
-              key={memory.id}
-              className="group block rounded-[8px] border border-transparent p-1.5 transition hover:border-[#F5DCE0] hover:bg-[#FAFBF7]/72 hover:shadow-[0_10px_24px_rgba(90,102,112,0.07)]"
-              href={city ? `/province/${city.provinceId}?city=${memory.cityId}` : "/map"}
-            >
-              <article className="flex items-center gap-2.5">
-                <div className="relative h-[46px] w-[56px] shrink-0 overflow-hidden rounded-[5px] border border-[#D8DDD8] bg-[#D6E8F0]">
-                  <MemoryThumb memory={memory} />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold text-[#5A6670]">
-                    {memory.city}
-                    <span className="ml-1.5 text-xs font-normal text-[#5A6670]/48">
-                      {memory.date}
-                    </span>
-                  </p>
-                  <p className="mt-0.5 line-clamp-1 text-xs leading-5 text-[#5A6670]/62">
-                    {memory.text}
-                  </p>
-                </div>
-              </article>
-            </Link>
-          ))
+      <div suppressHydrationWarning className="mt-3 space-y-2">
+        {isHydrated ? (
+          memoryItems.length > 0 ? (
+            memoryItems.map(({ memory, city }) => (
+              <Link
+                key={memory.id}
+                className="group block rounded-[8px] border border-transparent p-1.5 transition hover:border-[#F5DCE0] hover:bg-[#FAFBF7]/72 hover:shadow-[0_10px_24px_rgba(90,102,112,0.07)]"
+                href={city ? `/province/${city.provinceId}?city=${memory.cityId}` : "/map"}
+              >
+                <article className="flex items-center gap-2.5">
+                  <div className="relative h-[46px] w-[56px] shrink-0 overflow-hidden rounded-[5px] border border-[#D8DDD8] bg-[#D6E8F0]">
+                    <MemoryThumb memory={memory} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-semibold text-[#5A6670]">
+                      {memory.city}
+                      <span className="ml-1.5 text-xs font-normal text-[#5A6670]/48">
+                        {memory.date}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 line-clamp-1 text-xs leading-5 text-[#5A6670]/62">
+                      {memory.text}
+                    </p>
+                  </div>
+                </article>
+              </Link>
+            ))
+          ) : (
+            <div className="rounded-[8px] border border-dashed border-[#D8DDD8] bg-[#FAFBF7]/52 px-4 py-5 text-sm leading-6 text-[#5A6670]/58">
+              还没有回忆。先在地图上点一座城市，写下第一段，它就会出现在随机推荐里。
+            </div>
+          )
         ) : (
-          <div className="rounded-[8px] border border-dashed border-[#D8DDD8] bg-[#FAFBF7]/52 px-4 py-5 text-sm leading-6 text-[#5A6670]/58">
-            还没有回忆。先在地图上点一座城市，写下第一段，它就会出现在随机推荐里。
-          </div>
+          <div className="rounded-[8px] border border-dashed border-[#D8DDD8] bg-[#FAFBF7]/52 px-4 py-5" />
         )}
       </div>
       <Link
