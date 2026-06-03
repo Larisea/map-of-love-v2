@@ -103,7 +103,7 @@ export default function MapPage() {
             <BackToLoginButton />
           </header>
 
-          <div className="flex min-h-0 flex-1 items-center justify-center pb-28 pt-0 sm:pb-20 lg:pb-6">
+          <div className="flex min-h-0 flex-1 items-center justify-center pb-40 pt-0 sm:pb-32 lg:pb-20">
             <ChinaMap className="w-[min(100%,1100px)] max-w-[1100px]" width={1100} height={860} />
           </div>
 
