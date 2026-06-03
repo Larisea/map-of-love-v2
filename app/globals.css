@@ -807,3 +807,53 @@ button {
     0 3px 10px rgb(90 102 112 / 0.14),
     0 0 0 3px rgb(245 220 224 / 0.72);
 }
+
+/* Mobile-specific styles */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Touch feedback for interactive elements */
+@media (hover: none) and (pointer: coarse) {
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  a:active, button:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+}
+
+/* Mobile navigation transitions */
+.mobile-nav-enter {
+  animation: mobileNavEnter 0.3s ease-out;
+}
+
+@keyframes mobileNavEnter {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Smooth scrolling for mobile */
+@media (max-width: 640px) {
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile-optimized shadows */
+@media (max-width: 640px) {
+  .mobile-shadow {
+    box-shadow: 0 -2px 10px rgba(90, 102, 112, 0.1);
+  }
+}

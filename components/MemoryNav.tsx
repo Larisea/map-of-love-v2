@@ -158,7 +158,7 @@ export function MemoryPageShell({
       <span className="absolute right-[17%] top-[15%] h-2 w-2 bg-[#D6E8F0]" aria-hidden="true" />
       <div className="relative z-10 flex min-h-screen">
         <MemorySidebar active={active} />
-        <section className="min-w-0 flex-1 px-6 py-8 pb-28 sm:px-10 lg:pb-8">{children}</section>
+        <section className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-20 lg:px-10 lg:pb-8">{children}</section>
       </div>
     </main>
   );

@@ -103,13 +103,13 @@ export default function MapPage() {
             <BackToLoginButton />
           </header>
 
-          <div className="flex min-h-0 flex-1 items-center justify-center pb-40 pt-0 sm:pb-32 lg:pb-20">
+          <div className="flex min-h-0 flex-1 items-center justify-center pb-32 pt-0 sm:pb-24 lg:pb-16">
             <ChinaMap className="w-[min(100%,1100px)] max-w-[1100px]" width={1100} height={860} />
           </div>
 
           <RandomPhotoCard />
 
-          <div className="absolute bottom-7 left-6 flex flex-col gap-4 sm:left-9">
+          <div className="absolute bottom-20 left-6 flex flex-col gap-4 sm:left-9 sm:bottom-16 lg:bottom-7">
             <SouthChinaSeaInset />
             <Legend />
           </div>
